@@ -1,0 +1,46 @@
+[gd_scene load_steps=10 format=3 uid="uid://bqy2u1ghqgb60"]
+
+[ext_resource type="Script" uid="uid://cqqlb7rljmmy2" path="res://Scenes/BasicEnemy/basic_enemy.gd" id="1_ku2ob"]
+[ext_resource type="Script" uid="uid://de151t8msdkm2" path="res://Shared/Scripts/state_machine.gd" id="2_dbxav"]
+[ext_resource type="Script" uid="uid://cxgj65tq4eko0" path="res://Scenes/BasicEnemy/StateScripts/PursuingState.gd" id="3_isau6"]
+[ext_resource type="Script" uid="uid://b1hd7jqanm8jc" path="res://Scenes/BasicEnemy/StateScripts/IdleState.gd" id="4_isau6"]
+[ext_resource type="PackedScene" uid="uid://mo1arugs3td" path="res://Shared/Scenes/Hurtbox.tscn" id="5_bn0xr"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_xkemt"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_dbxav"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_isau6"]
+albedo_color = Color(0.682902, 0.66636, 0.144196, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_nhu5a"]
+
+[node name="BasicEnemy" type="CharacterBody3D"]
+collision_layer = 5
+script = ExtResource("1_ku2ob")
+SPEED = 2.0
+PURSUE_DISTANCE = 5.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_xkemt")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_dbxav")
+skeleton = NodePath("../CollisionShape3D")
+surface_material_override/0 = SubResource("StandardMaterial3D_isau6")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_dbxav")
+initial_state = NodePath("Idle")
+metadata/_custom_type_script = "uid://de151t8msdkm2"
+
+[node name="Pursuing" type="Node" parent="StateMachine"]
+script = ExtResource("3_isau6")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("4_isau6")
+
+[node name="Hurtbox" parent="." instance=ExtResource("5_bn0xr")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox"]
+shape = SubResource("SphereShape3D_nhu5a")

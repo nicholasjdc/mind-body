@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://ddqu1afl0b6pw"]
+
+[ext_resource type="PackedScene" uid="uid://b2qoj2d7itqa5" path="res://Scenes/MC/character_body.tscn" id="1_0nbjp"]
+[ext_resource type="PackedScene" uid="uid://b33mlyy6ykfg7" path="res://Scenes/PlayUI/PlayUI.tscn" id="2_xf6vi"]
+[ext_resource type="PackedScene" uid="uid://bqy2u1ghqgb60" path="res://Scenes/BasicEnemy/BasicEnemy.tscn" id="3_ouhkt"]
+
+[sub_resource type="Environment" id="Environment_xf6vi"]
+
+[node name="World" type="Node3D"]
+
+[node name="MC" parent="." instance=ExtResource("1_0nbjp")]
+transform = Transform3D(1, 0, 0, 0, 0.99993, 0.0118156, 0, -0.0118156, 0.99993, 0, 2.63905, 0)
+
+[node name="floor" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.60327, -0.358643, -2.04736)
+use_collision = true
+size = Vector3(19.6104, 0.282715, 14.499)
+
+[node name="PlayUi" parent="." instance=ExtResource("2_xf6vi")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_xf6vi")
+
+[node name="BasicEnemy" parent="." instance=ExtResource("3_ouhkt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.29114, 0.621199, 0)
