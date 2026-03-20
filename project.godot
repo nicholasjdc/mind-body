@@ -11,13 +11,16 @@ config_version=5
 [application]
 
 config/name="Mind Body"
-run/main_scene="uid://ddqu1afl0b6pw"
+run/main_scene="uid://crael2uxpsdca"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
 playervariables="*res://Shared/Scripts/Singletons/player_variables.gd"
+WorldVariables="*res://Shared/Scripts/Singletons/world_variables.gd"
+signalbus="*res://Shared/Scripts/Singletons/signal_bus.gd"
+SaveManager="*res://Shared/Scripts/Singletons/save_manager.gd"
 
 [input]
 

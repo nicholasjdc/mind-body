@@ -2,6 +2,7 @@ class_name BasicEnemyState extends State
 
 const IDLE = "Idle"
 const PURSUING = "Pursuing"
+const FIRING = "Firing"
 var basic_enemy: BasicEnemy
 
 func _ready() -> void:

@@ -3,7 +3,7 @@ extends CharacterBody3D
 
 const SPEED: float = 5.0
 const JUMP_VELOCITY:float = 4.5
-const ROTATION_SPEED: float = 0.1
+const ROTATION_SPEED: float = 0.025
 @onready var Camera: Camera3D = $Camera3D
 @onready var raycast: RayCast3D = $Camera3D/RayCast3D
 func _physics_process(delta: float) -> void:
@@ -43,3 +43,5 @@ func _unhandled_input(_event: InputEvent) -> void:
 			if collider.has_method("interact"):
 				collider.interact()
 		print("Shoot")
+func on_hit():
+	playervariables.take_damage(1)

@@ -1,0 +1,56 @@
+[gd_scene load_steps=3 format=3 uid="uid://crael2uxpsdca"]
+
+[ext_resource type="Script" uid="uid://bm2kkladej4wa" path="res://Scenes/StartScreen/start_screen.gd" id="1_ra78a"]
+[ext_resource type="Texture2D" uid="uid://conlu66rek3td" path="res://Resources/bosch2ear.png" id="2_l62bm"]
+
+[node name="StartScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ra78a")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_l62bm")
+expand_mode = 5
+
+[node name="HBox" type="HBoxContainer" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="AdjectiveColumn" type="VBoxContainer" parent="CanvasLayer/HBox"]
+layout_mode = 2
+
+[node name="NounColumn" type="VBoxContainer" parent="CanvasLayer/HBox"]
+layout_mode = 2
+
+[node name="PreviewLabel" type="Label" parent="CanvasLayer"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -273.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 200

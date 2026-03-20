@@ -1,10 +1,13 @@
-[gd_scene load_steps=4 format=3 uid="uid://b2qoj2d7itqa5"]
+[gd_scene load_steps=6 format=3 uid="uid://b2qoj2d7itqa5"]
 
 [ext_resource type="Script" uid="uid://xqmafwfix8d8" path="res://Scenes/MC/character_body.gd" id="1_rg6kd"]
+[ext_resource type="Script" uid="uid://dmyj2r4msbnkp" path="res://Shared/Scenes/Hurtbox/hurtbox.gd" id="2_tcani"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tcani"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_rg6kd"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hyig0"]
 
 [node name="MC" type="CharacterBody3D"]
 script = ExtResource("1_rg6kd")
@@ -16,9 +19,17 @@ shape = SubResource("CapsuleShape3D_tcani")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="RayCast3D" type="RayCast3D" parent="Camera3D"]
-target_position = Vector3(0, 0, -5)
-collision_mask = 4
+target_position = Vector3(0, 0, -25)
+collision_mask = 8
 debug_shape_custom_color = Color(0, 0.835294, 0, 1)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 mesh = SubResource("CapsuleMesh_rg6kd")
+
+[node name="Hurtbox" type="Area3D" parent="."]
+script = ExtResource("2_tcani")
+isPlayer = true
+metadata/_custom_type_script = "uid://dmyj2r4msbnkp"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox"]
+shape = SubResource("CapsuleShape3D_hyig0")

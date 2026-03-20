@@ -1,0 +1,56 @@
+[gd_scene load_steps=9 format=3 uid="uid://dlin3dbx6s8n6"]
+
+[ext_resource type="Script" uid="uid://bss2yv6g7v5jl" path="res://Scenes/CubeEnemy/cube_enemy.gd" id="1_qihgi"]
+[ext_resource type="Script" uid="uid://de151t8msdkm2" path="res://Shared/Scripts/state_machine.gd" id="2_h2gl5"]
+[ext_resource type="Script" uid="uid://c8f1icp5vd3id" path="res://Scenes/CubeEnemy/StateScripts/PursingState.gd" id="3_5ijmj"]
+[ext_resource type="Script" uid="uid://b3v8x773wamyy" path="res://Shared/Scenes/Hitbox/hitbox.gd" id="3_i8fh1"]
+[ext_resource type="Script" uid="uid://dmyj2r4msbnkp" path="res://Shared/Scenes/Hurtbox/hurtbox.gd" id="4_5ijmj"]
+[ext_resource type="Script" uid="uid://b7xo5fd8yifq3" path="res://Scenes/CubeEnemy/StateScripts/IdleState.gd" id="4_nlb8e"]
+[ext_resource type="Texture2D" uid="uid://bd8eogxvijy1o" path="res://Resources/boshdogs.png" id="7_26s0j"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5rcpp"]
+size = Vector3(14.9225, 9.42822, 0.457642)
+
+[node name="CubeEnemy" type="CharacterBody3D"]
+collision_layer = 9
+script = ExtResource("1_qihgi")
+SPEED = 3.0
+PURSUE_DISTANCE = 20.0
+HEALTH = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.746014, -2.05176, -0.0256203)
+shape = SubResource("BoxShape3D_5rcpp")
+debug_fill = false
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("2_h2gl5")
+metadata/_custom_type_script = "uid://de151t8msdkm2"
+
+[node name="Pursuing" type="Node" parent="StateMachine"]
+script = ExtResource("3_5ijmj")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("4_nlb8e")
+
+[node name="Hitbox" type="Area3D" parent="."]
+script = ExtResource("3_i8fh1")
+metadata/_custom_type_script = "uid://b3v8x773wamyy"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.746014, -2.05176, -0.0256203)
+shape = SubResource("BoxShape3D_5rcpp")
+debug_fill = false
+
+[node name="Hurtbox" type="Area3D" parent="."]
+script = ExtResource("4_5ijmj")
+metadata/_custom_type_script = "uid://dmyj2r4msbnkp"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.746014, -2.05176, -0.0256203)
+shape = SubResource("BoxShape3D_5rcpp")
+debug_fill = false
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+billboard = 1
+texture = ExtResource("7_26s0j")

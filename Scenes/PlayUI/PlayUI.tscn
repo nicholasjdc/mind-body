@@ -1,6 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://b33mlyy6ykfg7"]
+[gd_scene load_steps=4 format=3 uid="uid://b33mlyy6ykfg7"]
 
-[ext_resource type="Texture2D" uid="uid://bsfw1qu1fuy6c" path="res://icon.svg" id="1_7nr40"]
+[ext_resource type="Texture2D" uid="uid://c5s6xyssj2jlc" path="res://Resources/target.png" id="1_cvswj"]
+[ext_resource type="Script" uid="uid://dleyksdt4yvnk" path="res://Scenes/PlayUI/score.gd" id="2_h3a6i"]
+[ext_resource type="Script" uid="uid://ccusrbed6x84j" path="res://Scenes/PlayUI/health.gd" id="3_cvswj"]
 
 [node name="PlayUi" type="Control"]
 layout_mode = 3
@@ -17,10 +19,30 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -64.0
-offset_top = -64.0
-offset_right = 64.0
-offset_bottom = 64.0
+offset_left = -65.0
+offset_top = -66.0
+offset_right = 447.0
+offset_bottom = 446.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_7nr40")
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_cvswj")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Score: "
+script = ExtResource("2_h3a6i")
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Health"
+script = ExtResource("3_cvswj")

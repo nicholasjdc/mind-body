@@ -1,25 +1,104 @@
-[gd_scene load_steps=5 format=3 uid="uid://ddqu1afl0b6pw"]
+[gd_scene load_steps=17 format=3 uid="uid://ddqu1afl0b6pw"]
 
 [ext_resource type="PackedScene" uid="uid://b2qoj2d7itqa5" path="res://Scenes/MC/character_body.tscn" id="1_0nbjp"]
+[ext_resource type="Script" uid="uid://ymb4a3mb87kc" path="res://Scenes/World/world.gd" id="1_5jr8x"]
 [ext_resource type="PackedScene" uid="uid://b33mlyy6ykfg7" path="res://Scenes/PlayUI/PlayUI.tscn" id="2_xf6vi"]
 [ext_resource type="PackedScene" uid="uid://bqy2u1ghqgb60" path="res://Scenes/BasicEnemy/BasicEnemy.tscn" id="3_ouhkt"]
+[ext_resource type="Texture2D" uid="uid://r1bxeirv6vbf" path="res://Resources/paradiso_sky.png" id="4_p7pgw"]
+[ext_resource type="PackedScene" uid="uid://dlin3dbx6s8n6" path="res://Scenes/CubeEnemy/cube_enemy.tscn" id="5_27jhl"]
+[ext_resource type="Shader" uid="uid://c01dva4mab6uo" path="res://Scenes/World/Sky.gdshader" id="5_hveh7"]
+[ext_resource type="Texture2D" uid="uid://cjcqfm2m5ult4" path="res://Resources/boschbelly.png" id="6_kjd5s"]
+[ext_resource type="Texture2D" uid="uid://dps3ia22bs5ea" path="res://Resources/boshc_table.png" id="9_p7pgw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kuxid"]
+albedo_texture = ExtResource("4_p7pgw")
+
+[sub_resource type="SphereMesh" id="SphereMesh_ng1ea"]
+material = SubResource("StandardMaterial3D_kuxid")
+flip_faces = true
+radius = 43.074
+height = 75.752
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p7pgw"]
+albedo_texture = ExtResource("6_kjd5s")
+uv1_scale = Vector3(40, 40, 40)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_87yka"]
+shader = ExtResource("5_hveh7")
+shader_parameter/skyColor = Color(0.565247, 0.239924, 0.64138, 1)
+shader_parameter/horizonColor = Color(0.749734, 0.184561, 0.306197, 1)
+
+[sub_resource type="Sky" id="Sky_kjd5s"]
+sky_material = SubResource("ShaderMaterial_87yka")
 
 [sub_resource type="Environment" id="Environment_xf6vi"]
+background_mode = 2
+background_energy_multiplier = 1.1
+sky = SubResource("Sky_kjd5s")
+ambient_light_color = Color(0.800491, 0.800491, 0.800491, 1)
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 1.99
+
+[sub_resource type="Curve3D" id="Curve3D_ouhkt"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -10, 0, 10, 0, 0, 0, 0, 0, 0, -10, 0, -10, 0, 0, 0, 0, 0, 0, 10, 0, -10, 0, 0, 0, 0, 0, 0, 10, 0, 10),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
 
 [node name="World" type="Node3D"]
+script = ExtResource("1_5jr8x")
+basic_enemy_scene = ExtResource("3_ouhkt")
+cube_enemy_scene = ExtResource("5_27jhl")
+
+[node name="CubeEnemy" parent="." instance=ExtResource("5_27jhl")]
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0.900902, -4.23283)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.995396, -0.0958458, 0, 0.0958458, 0.995396, 0.315445, 1.10337, -2.76452)
+mesh = SubResource("SphereMesh_ng1ea")
+skeleton = NodePath("")
 
 [node name="MC" parent="." instance=ExtResource("1_0nbjp")]
 transform = Transform3D(1, 0, 0, 0, 0.99993, 0.0118156, 0, -0.0118156, 0.99993, 0, 2.63905, 0)
 
 [node name="floor" type="CSGBox3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.60327, -0.358643, -2.04736)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.97353, -0.386362, -5.4088)
+visible = false
 use_collision = true
-size = Vector3(19.6104, 0.282715, 14.499)
+size = Vector3(69.1272, 0.282715, 65.4361)
+material = SubResource("StandardMaterial3D_p7pgw")
 
 [node name="PlayUi" parent="." instance=ExtResource("2_xf6vi")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_xf6vi")
 
+[node name="SpawnPath" type="Path3D" parent="."]
+curve = SubResource("Curve3D_ouhkt")
+
+[node name="SpawnPathFollow" type="PathFollow3D" parent="SpawnPath"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 10)
+
+[node name="SpawnTimer" type="Timer" parent="."]
+wait_time = 3.0
+
+[node name="CubeTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 2.0
+
 [node name="BasicEnemy" parent="." instance=ExtResource("3_ouhkt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.29114, 0.621199, 0)
+transform = Transform3D(0.981674, 0, 0, 0, 0.981674, 0, 0, 0, 0.981674, 0, 8.08713, -14.7052)
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.90189, 2.77313, -11.5454)
+billboard = 1
+texture = ExtResource("9_p7pgw")
+
+[node name="Sprite3D2" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.82246, 3.48328)
+billboard = 1
+texture = ExtResource("6_kjd5s")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
